@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Task Manager
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/dashboard">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/tasks">
+                    Tasks
+                </a>
+            </li>
+
+            <li>
+                <a href="/tasks/new">
+                    Add Task
+                </a>
+            </li>
+
+            <li>
+                <a href="/notes">
+                    Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    Logout
+                </a>
+            </li>
+            <li><a href="/profile">👤</a></li>
+
+        </ul>
+
+    </nav>
+
+    <div class="dashboard-container">
+
+    <div class="welcome-box">
+
+        <h1>
+            Welcome, <%= username %> 👋
+        </h1>
+
+        <p>
+            Manage your tasks and notes efficiently.
+        </p>
+
+    </div>
+      <h2 class="chart-heading">
+    Task Analytics
+     </h2>
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h2>Total Tasks</h2>
+
+            <div class="stat-number">
+                <%= total %>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>Completed</h2>
+
+            <div class="stat-number">
+                <%= completed %>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>Pending</h2>
+
+            <div class="stat-number">
+                <%= pending %>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>Productivity</h2>
+
+            <div class="stat-number">
+                <%= productivity %>%
+            </div>
+
+        </div>
+        
+
+    </div>
+
+  <div class="circle-box">
+
+    <h2>Productivity</h2>
+
+    <div
+        class="circle"
+        id="progressCircle"
+        data-progress="<%= productivity %>"
+    >
+
+        <div class="inner">
+            <%= productivity %>%
+        </div>
+
+    </div>
+
+</div>
+    <div class="dashboard-buttons">
+
+        <a href="/tasks" class="dashboard-btn">
+            View Tasks
+        </a>
+
+        <a href="/tasks/new" class="dashboard-btn">
+            Add Task
+        </a>
+
+        <a href="/notes" class="dashboard-btn">
+            Notes
+        </a>
+
+    </div>
+
+</div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 Student Task Manager |
+            Developed using Node.js,
+            Express.js,
+            MySQL &
+            EJS
+        </p>
+
+    </footer>
+    <script>
+window.onload = function () {
+
+    let circle = document.getElementById("progressCircle");
+
+    let progress = parseInt(circle.dataset.progress || 0);
+
+    if (isNaN(progress)) progress = 0;
+
+    circle.style.background =
+        `conic-gradient(#8b5cf6 ${progress}%, #2d2d2d 0%)`;
+};
+</script>
+
+</body>
+</html>

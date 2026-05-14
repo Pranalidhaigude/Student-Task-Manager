@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Task Manager</div>
+
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/tasks">Tasks</a></li>
+        <li><a href="/tasks/new">Add Task</a></li>
+        <li><a href="/logout">Logout</a></li>
+        <li><a href="/notes">Notes</a></li>
+     <li><a href="/profile">👤</a></li>
+    </ul>
+</nav>
+
+    <div class="form-container">
+
+        <form action="/tasks/<%= task.id %>?_method=PATCH" method="POST">
+
+            <h2>Edit Task</h2>
+
+            <input 
+                type="text"
+                name="title"
+                value="<%= task.title %>"
+                placeholder="Task Title"
+                required
+            >
+
+            <textarea 
+                name="description"
+                placeholder="Task Description"
+                rows="5"
+            ><%= task.description %></textarea>
+
+            <select name="priority">
+
+                <option 
+                    value="High"
+                    <%= task.priority === 'High' ? 'selected' : '' %>
+                >
+                    High
+                </option>
+
+                <option 
+                    value="Medium"
+                    <%= task.priority === 'Medium' ? 'selected' : '' %>
+                >
+                    Medium
+                </option>
+
+                <option 
+                    value="Low"
+                    <%= task.priority === 'Low' ? 'selected' : '' %>
+                >
+                    Low
+                </option>
+
+            </select>
+
+            <select name="status">
+
+                <option 
+                    value="Pending"
+                    <%= task.status === 'Pending' ? 'selected' : '' %>
+                >
+                    Pending
+                </option>
+
+                <option 
+                    value="Completed"
+                    <%= task.status === 'Completed' ? 'selected' : '' %>
+                >
+                    Completed
+                </option>
+
+               
+            </select>
+
+            <button type="submit">
+                Update Task
+            </button>
+
+        </form>
+
+    </div>
+
+   <footer class="footer">
+
+    <p>
+        © 2026 Student Task Manager |
+        Developed using Node.js, Express.js, MySQL & EJS
+    </p>
+
+</footer>
+</body>
+</html>

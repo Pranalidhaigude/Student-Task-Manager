@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Task Manager
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/dashboard">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/tasks">
+                    Tasks
+                </a>
+            </li>
+
+            <li>
+                <a href="/notes">
+                    Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="/profile">
+                    👤
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- PROFILE -->
+
+    <div class="profile-page">
+
+        <div class="profile-card-modern">
+
+            <img
+                src="<%= user.profile_pic || 'https://i.pravatar.cc/300' %>"
+                class="profile-image"
+            >
+
+            <h1>
+                <%= user.full_name || 'Student User' %>
+            </h1>
+
+            <h3>
+                <%= user.email %>
+            </h3>
+
+            <p class="bio">
+
+                <%= user.bio || 'No bio added yet.' %>
+
+            </p>
+
+            <a
+                href="/edit-profile"
+                class="edit-profile-btn"
+            >
+                Edit Profile
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

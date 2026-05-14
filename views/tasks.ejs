@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Tasks</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<br>
+
+    <br><br><br>
+    <form
+    action="/tasks"
+    method="GET"
+    class="search-form"
+>
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search tasks..."
+        value="<%= search %>"
+    >
+
+    <select name="status">
+
+        <option value="">
+            All Status
+        </option>
+
+        <option
+            value="Pending"
+            <%= status === "Pending"
+            ? "selected" : "" %>
+        >
+            Pending
+        </option>
+
+        <option
+            value="In Progress"
+            <%= status === "In Progress"
+            ? "selected" : "" %>
+        >
+            In Progress
+        </option>
+
+        <option
+            value="Completed"
+            <%= status === "Completed"
+            ? "selected" : "" %>
+        >
+            Completed
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+    <a href="/tasks/new" class="btn">
+        Add New Task
+    </a>
+<br><br><br>
+
+    <% tasks.forEach(task => { %>
+
+       <% tasks.forEach(task => { %>
+
+<div class="task-card
+<%= task.due_date &&
+new Date(task.due_date) < new Date() &&
+task.status !== 'Completed'
+? 'overdue'
+: ''
+%>
+">
+
+    <h2><%= task.title %></h2>
+
+    <p><%= task.description %></p>
+
+    <h4>
+        Priority:
+        <%= task.priority %>
+    </h4>
+
+    <p class="
+status-badge
+<%= task.status.toLowerCase().replace(' ','-') %>
+">
+
+    <%= task.status %>
+
+</p>
+
+    <h4>
+
+        Due Date:
+
+        <% if(task.due_date){ %>
+
+            <%= new Date(task.due_date)
+            .toLocaleDateString() %>
+
+        <% } else { %>
+
+            No Deadline
+
+        <% } %>
+
+    </h4>
+<br><br>
+    <a
+        href="/tasks/<%= task.id %>/edit"
+        class="btn"
+    >
+        Edit
+    </a>
+<br><br>
+    <form
+        action="/tasks/<%= task.id %>?_method=DELETE"
+        method="POST"
+    >
+
+        <button class="delete-btn">
+            Delete
+        </button>
+
+    </form>
+
+</div>
+
+<% }) %>
+
+    <% }) %>
+
+</div> 
+
+
+
+<li><a href="/dashboard" style="color: black; text-decoration: none;" class="btn">Student Sphere</a></li>
+</body>
+</html>

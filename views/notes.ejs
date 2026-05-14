@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notes</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+   <nav class="navbar">
+    <div class="logo">Task Manager</div>
+
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/tasks">Tasks</a></li>
+        <li><a href="/tasks/new">Add Task</a></li>
+        <li><a href="/logout">Logout</a></li>
+        <li><a href="/notes">Notes</a></li>
+        <li><a href="/profile">👤</a></li>
+    </ul>
+</nav>
+
+    <div class="notes-page">
+
+        <div class="notes-header">
+            <h1>My Notes</h1>
+        </div>
+
+        <div class="add-note-section">
+
+            <form action="/notes" method="POST">
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter Note Title"
+                    required
+                >
+
+                <textarea
+                    name="content"
+                    rows="5"
+                    placeholder="Write your note here..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Add Note
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="notes-container">
+
+            <% if(notes.length === 0){ %>
+
+                <h2>No Notes Available</h2>
+
+            <% } %>
+
+            <% notes.forEach(note => { %>
+
+                <div class="note-card">
+
+                    <h2><%= note.title %></h2>
+
+                    <p><%= note.content %></p>
+
+                    <div class="note-buttons">
+
+                        <a
+                            href="/notes/<%= note.id %>/edit"
+                            class="btn"
+                        >
+                            Edit
+                        </a>
+
+                        <form
+                            action="/notes/<%= note.id %>?_method=DELETE"
+                            method="POST"
+                        >
+
+                            <button class="delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+   <footer class="footer">
+
+    <p>
+        © 2026 Student Task Manager |
+        Developed using Node.js, Express.js, MySQL & EJS
+    </p>
+
+</footer>
+
+</body>
+</html>
